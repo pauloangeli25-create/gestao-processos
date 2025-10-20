@@ -1,0 +1,1525 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestão de Processos - Sistema Integrado</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        /* Tela Inicial */
+        .home-screen {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .card-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+            display: inline-block;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2.5em;
+        }
+
+        .card-icon.blue {
+            background: #4A90E2;
+        }
+
+        .card-icon.green {
+            background: #2ECC71;
+        }
+
+        .card-icon.purple {
+            background: #9B59B6;
+        }
+
+        .card-icon.orange {
+            background: #E67E22;
+        }
+
+        .card-icon.red {
+            background: #E74C3C;
+        }
+
+        .card-icon.gray {
+            background: #7F8C8D;
+        }
+
+        .card h3 {
+            font-size: 1.3em;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .card p {
+            color: #666;
+            margin-bottom: 20px;
+            font-size: 0.95em;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1em;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: #4A90E2;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #357ABD;
+        }
+
+        .btn-secondary {
+            background: #2ECC71;
+            color: white;
+        }
+
+        .btn-secondary:hover {
+            background: #27AE60;
+        }
+
+        .btn-danger {
+            background: #E74C3C;
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #C0392B;
+        }
+
+        .btn-back {
+            background: #95A5A6;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .btn-back:hover {
+            background: #7F8C8D;
+        }
+
+        /* Páginas de Conteúdo */
+        .page {
+            display: none;
+            background: white;
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: fadeIn 0.3s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page h2 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2em;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            font-size: 1em;
+            font-family: inherit;
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #4A90E2;
+            box-shadow: 0 0 5px rgba(74, 144, 226, 0.3);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .form-row.full {
+            grid-template-columns: 1fr;
+        }
+
+        .table-container {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        table thead {
+            background: #f5f5f5;
+        }
+
+        table th,
+        table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+        }
+
+        table th {
+            font-weight: 600;
+            color: #333;
+        }
+
+        table tbody tr:hover {
+            background: #f9f9f9;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 0.9em;
+        }
+
+        .alert {
+            padding: 15px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+        }
+
+        .alert-success {
+            background: #D4EDDA;
+            color: #155724;
+            border: 1px solid #C3E6CB;
+        }
+
+        .alert-error {
+            background: #F8D7DA;
+            color: #721C24;
+            border: 1px solid #F5C6CB;
+        }
+
+        .alert-info {
+            background: #D1ECF1;
+            color: #0C5460;
+            border: 1px solid #BEE5EB;
+        }
+
+        .summary-box {
+            background: #f0f4ff;
+            border-left: 4px solid #4A90E2;
+            padding: 20px;
+            border-radius: 6px;
+            margin: 20px 0;
+        }
+
+        .summary-box h4 {
+            color: #4A90E2;
+            margin-bottom: 15px;
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 8px 0;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .summary-row:last-child {
+            border-bottom: none;
+        }
+
+        .summary-row strong {
+            color: #333;
+        }
+
+        .summary-row .value {
+            color: #4A90E2;
+            font-weight: 600;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-header {
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            color: #333;
+        }
+
+        .modal-body {
+            margin-bottom: 20px;
+            color: #666;
+        }
+
+        .modal-footer {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: #999;
+        }
+
+        .empty-state-icon {
+            font-size: 3em;
+            margin-bottom: 15px;
+        }
+
+        .empty-state p {
+            font-size: 1.1em;
+            margin-bottom: 20px;
+        }
+
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #eee;
+        }
+
+        .tab-button {
+            padding: 12px 20px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1em;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .tab-button.active {
+            color: #4A90E2;
+            border-bottom-color: #4A90E2;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.85em;
+            font-weight: 500;
+        }
+
+        .status-badge.pending {
+            background: #FFF3CD;
+            color: #856404;
+        }
+
+        .status-badge.completed {
+            background: #D4EDDA;
+            color: #155724;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 1.8em;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .home-screen {
+                grid-template-columns: 1fr;
+            }
+
+            .page {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>📋 Gestão de Processos</h1>
+            <p>Sistema integrado para otimização de processos empresariais</p>
+        </div>
+
+        <!-- PÁGINA INICIAL -->
+        <div id="home" class="page active">
+            <div class="home-screen">
+                <div class="card" onclick="goToPage('cadastro-obra')">
+                    <div class="card-icon blue">🏗️</div>
+                    <h3>Cadastro de Obra</h3>
+                    <p>Registar nova obra e fazer upload de documentos PDF</p>
+                    <button class="btn btn-primary">Iniciar</button>
+                </div>
+
+                <div class="card" onclick="goToPage('consultar-obra')">
+                    <div class="card-icon green">📋</div>
+                    <h3>Consultar Obra</h3>
+                    <p>Visualizar e gerir obras existentes</p>
+                    <button class="btn btn-primary">Iniciar</button>
+                </div>
+
+                <div class="card" onclick="goToPage('realizar-compra')">
+                    <div class="card-icon purple">🛒</div>
+                    <h3>Realizar Compra</h3>
+                    <p>Registar compras associadas às obras</p>
+                    <button class="btn btn-primary">Iniciar</button>
+                </div>
+
+                <div class="card" onclick="goToPage('fornecedores')">
+                    <div class="card-icon orange">👥</div>
+                    <h3>Fornecedores</h3>
+                    <p>Gerir informações dos fornecedores</p>
+                    <button class="btn btn-primary">Iniciar</button>
+                </div>
+
+                <div class="card" onclick="goToPage('relatorios')">
+                    <div class="card-icon red">📊</div>
+                    <h3>Relatórios</h3>
+                    <p>Visualizar resumos e análises financeiras</p>
+                    <button class="btn btn-primary">Iniciar</button>
+                </div>
+
+                <div class="card" onclick="goToPage('backup')">
+                    <div class="card-icon gray">💾</div>
+                    <h3>Backup de Dados</h3>
+                    <p>Exportar e importar dados do sistema</p>
+                    <button class="btn btn-primary">Iniciar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- CADASTRO DE OBRA -->
+        <div id="cadastro-obra" class="page">
+            <button class="btn btn-back" onclick="goToPage('home')">← Voltar</button>
+            <h2>Cadastro de Obra</h2>
+            
+            <div id="cadastro-alert"></div>
+
+            <form onsubmit="cadastrarObra(event)">
+                <div class="form-group">
+                    <label for="nome-obra">Nome da Obra *</label>
+                    <input type="text" id="nome-obra" required placeholder="Ex: Construção do Edifício A">
+                </div>
+
+                <div class="form-group">
+                    <label for="eve-valor">Valor do EVE (Estudo de Viabilidade Financeira) *</label>
+                    <input type="number" id="eve-valor" required placeholder="0.00" step="0.01" min="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="pdf-upload">Upload de Arquivo PDF</label>
+                    <input type="file" id="pdf-upload" accept=".pdf">
+                    <small>Tamanho máximo: 5MB</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="descricao-obra">Descrição da Obra</label>
+                    <textarea id="descricao-obra" placeholder="Informações adicionais sobre a obra..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-secondary">Registar Obra</button>
+            </form>
+
+            <h3 style="margin-top: 40px; margin-bottom: 20px;">Obras Registadas</h3>
+            <div id="lista-obras"></div>
+        </div>
+
+        <!-- CONSULTAR OBRA -->
+        <div id="consultar-obra" class="page">
+            <button class="btn btn-back" onclick="goToPage('home')">← Voltar</button>
+            <h2>Consultar Obra</h2>
+
+            <div class="form-group">
+                <label for="selecionar-obra">Selecione a Obra *</label>
+                <select id="selecionar-obra" onchange="carregarDetalheObra()">
+                    <option value="">-- Escolha uma obra --</option>
+                </select>
+            </div>
+
+            <div id="detalhes-obra" style="display: none;">
+                <div class="summary-box">
+                    <h4>Informações da Obra</h4>
+                    <div class="summary-row">
+                        <strong>Nome:</strong>
+                        <span id="detalhe-nome"></span>
+                    </div>
+                    <div class="summary-row">
+                        <strong>Valor EVE:</strong>
+                        <span class="value" id="detalhe-eve"></span>
+                    </div>
+                    <div class="summary-row">
+                        <strong>Valor Consumido:</strong>
+                        <span class="value" id="detalhe-consumido"></span>
+                    </div>
+                    <div class="summary-row">
+                        <strong>Saldo Disponível:</strong>
+                        <span class="value" id="detalhe-saldo"></span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <h3>Compras Associadas</h3>
+                    <div id="compras-obra"></div>
+                </div>
+
+                <div style="margin-top: 30px;">
+                    <button class="btn btn-secondary" onclick="goToPage('realizar-compra')">Adicionar Compra</button>
+                    <button class="btn btn-danger" onclick="deletarObra()">Deletar Obra</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- REALIZAR COMPRA -->
+        <div id="realizar-compra" class="page">
+            <button class="btn btn-back" onclick="goToPage('home')">← Voltar</button>
+            <h2>Realizar Compra</h2>
+
+            <div id="compra-alert"></div>
+
+            <form onsubmit="registarCompra(event)">
+                <div class="form-group">
+                    <label for="compra-obra">Selecione a Obra *</label>
+                    <select id="compra-obra" required>
+                        <option value="">-- Escolha uma obra --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="compra-etapa">Etapa da Compra *</label>
+                    <input type="text" id="compra-etapa" required placeholder="Ex: Fundação, Estrutura, Acabamento">
+                </div>
+
+                <div class="form-group">
+                    <label for="compra-valor">Valor da Compra *</label>
+                    <input type="number" id="compra-valor" required placeholder="0.00" step="0.01" min="0">
+                </div>
+
+                <div class="form-group">
+                    <label for="compra-fornecedor">Fornecedor *</label>
+                    <select id="compra-fornecedor" required>
+                        <option value="">-- Escolha um fornecedor --</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="compra-data">Data da Compra *</label>
+                    <input type="date" id="compra-data" required>
+                </div>
+
+                <div class="form-group">
+                    <label>
+                        <input type="checkbox" id="compra-mensagem">
+                        Enviar mensagem padrão ao cliente?
+                    </label>
+                </div>
+
+                <button type="submit" class="btn btn-secondary">Registar Compra</button>
+            </form>
+
+            <h3 style="margin-top: 40px; margin-bottom: 20px;">Histórico de Compras</h3>
+            <div id="historico-compras"></div>
+        </div>
+
+        <!-- FORNECEDORES -->
+        <div id="fornecedores" class="page">
+            <button class="btn btn-back" onclick="goToPage('home')">← Voltar</button>
+            <h2>Gestão de Fornecedores</h2>
+
+            <div id="fornecedor-alert"></div>
+
+            <div class="tabs">
+                <button class="tab-button active" onclick="mudarAbaFornecedor('novo')">Novo Fornecedor</button>
+                <button class="tab-button" onclick="mudarAbaFornecedor('lista')">Lista de Fornecedores</button>
+            </div>
+
+            <div id="novo-fornecedor" class="tab-content active">
+                <form onsubmit="registarFornecedor(event)">
+                    <div class="form-group">
+                        <label for="forn-nome">Nome do Fornecedor *</label>
+                        <input type="text" id="forn-nome" required placeholder="Ex: Empresa de Construção XYZ">
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="forn-cpf">CPF/CNPJ *</label>
+                            <input type="text" id="forn-cpf" required placeholder="00.000.000/0000-00">
+                        </div>
+                        <div class="form-group">
+                            <label for="forn-telefone">Telefone</label>
+                            <input type="tel" id="forn-telefone" placeholder="(11) 99999-9999">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="forn-email">Email</label>
+                        <input type="email" id="forn-email" placeholder="contato@empresa.com">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="forn-chave-pix">Nome da Chave PIX</label>
+                        <input type="text" id="forn-chave-pix" placeholder="Ex: Chave PIX">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="forn-pix">Chave PIX *</label>
+                        <input type="text" id="forn-pix" required placeholder="Ex: 12345678-1234-1234-1234-123456789012">
+                    </div>
+
+                    <button type="submit" class="btn btn-secondary">Registar Fornecedor</button>
+                </form>
+            </div>
+
+            <div id="lista-fornecedores" class="tab-content">
+                <div id="tabela-fornecedores"></div>
+            </div>
+        </div>
+
+        <!-- RELATÓRIOS -->
+        <div id="relatorios" class="page">
+            <button class="btn btn-back" onclick="goToPage('home')">← Voltar</button>
+            <h2>Relatórios</h2>
+
+            <div class="tabs">
+                <button class="tab-button active" onclick="mudarAbaRelatorio('resumo')">Resumo Geral</button>
+                <button class="tab-button" onclick="mudarAbaRelatorio('detalhado')">Relatório Detalhado</button>
+            </div>
+
+            <div id="resumo-relatorio" class="tab-content active">
+                <div id="resumo-conteudo"></div>
+            </div>
+
+            <div id="detalhado-relatorio" class="tab-content">
+                <div id="detalhado-conteudo"></div>
+            </div>
+        </div>
+
+        <!-- BACKUP -->
+        <div id="backup" class="page">
+            <button class="btn btn-back" onclick="goToPage('home')">← Voltar</button>
+            <h2>Backup de Dados</h2>
+
+            <div id="backup-alert"></div>
+
+            <div style="margin-bottom: 30px;">
+                <h3>Exportar Dados</h3>
+                <p>Baixe um arquivo JSON com todos os seus dados para backup seguro.</p>
+                <button class="btn btn-secondary" onclick="exportarDados()">📥 Exportar Dados</button>
+            </div>
+
+            <div style="margin-bottom: 30px; border-top: 1px solid #eee; padding-top: 30px;">
+                <h3>Importar Dados</h3>
+                <p>Restaure dados a partir de um arquivo JSON previamente exportado.</p>
+                <div class="form-group">
+                    <input type="file" id="arquivo-importacao" accept=".json">
+                </div>
+                <button class="btn btn-secondary" onclick="importarDados()">📤 Importar Dados</button>
+            </div>
+
+            <div style="border-top: 1px solid #eee; padding-top: 30px;">
+                <h3 style="color: #E74C3C;">Limpar Todos os Dados</h3>
+                <p>⚠️ Esta ação é irreversível. Todos os dados serão deletados permanentemente.</p>
+                <button class="btn btn-danger" onclick="confirmarLimpezaDados()">🗑️ Limpar Todos os Dados</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL DE CONFIRMAÇÃO -->
+    <div id="modal-confirmacao" class="modal">
+        <div class="modal-content">
+            <div class="modal-header" id="modal-titulo"></div>
+            <div class="modal-body" id="modal-mensagem"></div>
+            <div class="modal-footer">
+                <button class="btn btn-danger" onclick="confirmarAcao()">Confirmar</button>
+                <button class="btn btn-back" onclick="fecharModal()">Cancelar</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ========== GERENCIAMENTO DE DADOS ==========
+
+        // Estrutura de dados no LocalStorage
+        const DB = {
+            obras: 'obras',
+            compras: 'compras',
+            fornecedores: 'fornecedores'
+        };
+
+        // Função auxiliar para obter dados
+        function obterDados(chave) {
+            const dados = localStorage.getItem(chave);
+            return dados ? JSON.parse(dados) : [];
+        }
+
+        // Função auxiliar para salvar dados
+        function salvarDados(chave, dados) {
+            localStorage.setItem(chave, JSON.stringify(dados));
+        }
+
+        // Gerar ID único
+        function gerarId() {
+            return Date.now().toString(36) + Math.random().toString(36).substr(2);
+        }
+
+        // ========== NAVEGAÇÃO ==========
+
+        function goToPage(pageId) {
+            // Ocultar todas as páginas
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+
+            // Mostrar página selecionada
+            document.getElementById(pageId).classList.add('active');
+
+            // Executar funções de inicialização específicas
+            if (pageId === 'consultar-obra') {
+                carregarObrasSelect();
+            } else if (pageId === 'realizar-compra') {
+                carregarObrasCompra();
+                carregarFornecedoresCompra();
+                atualizarHistoricoCompras();
+            } else if (pageId === 'fornecedores') {
+                carregarTabelaFornecedores();
+            } else if (pageId === 'relatorios') {
+                gerarResumoRelatorio();
+                gerarRelatorioDetalhado();
+            } else if (pageId === 'cadastro-obra') {
+                atualizarListaObras();
+            }
+
+            // Scroll para o topo
+            window.scrollTo(0, 0);
+        }
+
+        // ========== CADASTRO DE OBRA ==========
+
+        function cadastrarObra(event) {
+            event.preventDefault();
+
+            const nome = document.getElementById('nome-obra').value;
+            const eve = parseFloat(document.getElementById('eve-valor').value);
+            const descricao = document.getElementById('descricao-obra').value;
+            const pdfInput = document.getElementById('pdf-upload');
+
+            // Validar EVE
+            if (eve <= 0) {
+                mostrarAlerta('cadastro-alert', 'O valor do EVE deve ser maior que 0', 'error');
+                return;
+            }
+
+            // Processar PDF
+            let pdfData = null;
+            if (pdfInput.files.length > 0) {
+                const file = pdfInput.files[0];
+                if (file.size > 5 * 1024 * 1024) {
+                    mostrarAlerta('cadastro-alert', 'O arquivo PDF não pode exceder 5MB', 'error');
+                    return;
+                }
+
+                // Nota: Para simplificar, apenas armazenaremos o nome do arquivo
+                pdfData = {
+                    nome: file.name,
+                    tamanho: file.size
+                };
+            }
+
+            // Criar objeto de obra
+            const obra = {
+                id: gerarId(),
+                nome: nome,
+                eve: eve,
+                descricao: descricao,
+                pdf: pdfData,
+                dataCriacao: new Date().toLocaleDateString('pt-BR'),
+                valorConsumido: 0
+            };
+
+            // Salvar obra
+            const obras = obterDados(DB.obras);
+            obras.push(obra);
+            salvarDados(DB.obras, obras);
+
+            // Limpar formulário
+            document.getElementById('nome-obra').value = '';
+            document.getElementById('eve-valor').value = '';
+            document.getElementById('descricao-obra').value = '';
+            document.getElementById('pdf-upload').value = '';
+
+            mostrarAlerta('cadastro-alert', 'Obra registada com sucesso!', 'success');
+            atualizarListaObras();
+        }
+
+        function atualizarListaObras() {
+            const obras = obterDados(DB.obras);
+            const container = document.getElementById('lista-obras');
+
+            if (obras.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📭</div><p>Nenhuma obra registada</p></div>';
+                return;
+            }
+
+            let html = '<div class="table-container"><table><thead><tr><th>Nome</th><th>EVE</th><th>Consumido</th><th>Saldo</th><th>Ações</th></tr></thead><tbody>';
+
+            obras.forEach(obra => {
+                const saldo = obra.eve - obra.valorConsumido;
+                html += `
+                    <tr>
+                        <td>${obra.nome}</td>
+                        <td>R$ ${obra.eve.toFixed(2)}</td>
+                        <td>R$ ${obra.valorConsumido.toFixed(2)}</td>
+                        <td>R$ ${saldo.toFixed(2)}</td>
+                        <td class="action-buttons">
+                            <button class="btn btn-primary btn-small" onclick="editarObra('${obra.id}')">Editar</button>
+                            <button class="btn btn-danger btn-small" onclick="deletarObraEspecifica('${obra.id}')">Deletar</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table></div>';
+            container.innerHTML = html;
+        }
+
+        function editarObra(id) {
+            const obras = obterDados(DB.obras);
+            const obra = obras.find(o => o.id === id);
+
+            if (!obra) return;
+
+            document.getElementById('nome-obra').value = obra.nome;
+            document.getElementById('eve-valor').value = obra.eve;
+            document.getElementById('descricao-obra').value = obra.descricao;
+
+            // Remover obra antiga
+            salvarDados(DB.obras, obras.filter(o => o.id !== id));
+            atualizarListaObras();
+        }
+
+        function deletarObraEspecifica(id) {
+            if (confirm('Tem a certeza que deseja deletar esta obra?')) {
+                const obras = obterDados(DB.obras);
+                salvarDados(DB.obras, obras.filter(o => o.id !== id));
+
+                // Remover compras associadas
+                const compras = obterDados(DB.compras);
+                salvarDados(DB.compras, compras.filter(c => c.idObra !== id));
+
+                atualizarListaObras();
+                mostrarAlerta('cadastro-alert', 'Obra deletada com sucesso!', 'success');
+            }
+        }
+
+        // ========== CONSULTAR OBRA ==========
+
+        function carregarObrasSelect() {
+            const obras = obterDados(DB.obras);
+            const select = document.getElementById('selecionar-obra');
+
+            select.innerHTML = '<option value="">-- Escolha uma obra --</option>';
+
+            obras.forEach(obra => {
+                const option = document.createElement('option');
+                option.value = obra.id;
+                option.textContent = obra.nome;
+                select.appendChild(option);
+            });
+
+            // Limpar detalhes
+            document.getElementById('detalhes-obra').style.display = 'none';
+        }
+
+        function carregarDetalheObra() {
+            const obraId = document.getElementById('selecionar-obra').value;
+
+            if (!obraId) {
+                document.getElementById('detalhes-obra').style.display = 'none';
+                return;
+            }
+
+            const obras = obterDados(DB.obras);
+            const obra = obras.find(o => o.id === obraId);
+
+            if (!obra) return;
+
+            // Atualizar informações
+            document.getElementById('detalhe-nome').textContent = obra.nome;
+            document.getElementById('detalhe-eve').textContent = `R$ ${obra.eve.toFixed(2)}`;
+            document.getElementById('detalhe-consumido').textContent = `R$ ${obra.valorConsumido.toFixed(2)}`;
+
+            const saldo = obra.eve - obra.valorConsumido;
+            document.getElementById('detalhe-saldo').textContent = `R$ ${saldo.toFixed(2)}`;
+
+            // Carregar compras
+            const compras = obterDados(DB.compras);
+            const comprasObra = compras.filter(c => c.idObra === obraId);
+
+            let htmlCompras = '';
+            if (comprasObra.length === 0) {
+                htmlCompras = '<div class="empty-state"><p>Nenhuma compra registada para esta obra</p></div>';
+            } else {
+                htmlCompras = '<div class="table-container"><table><thead><tr><th>Etapa</th><th>Fornecedor</th><th>Valor</th><th>Data</th><th>Ações</th></tr></thead><tbody>';
+                comprasObra.forEach(compra => {
+                    htmlCompras += `
+                        <tr>
+                            <td>${compra.etapa}</td>
+                            <td>${compra.fornecedor}</td>
+                            <td>R$ ${compra.valor.toFixed(2)}</td>
+                            <td>${compra.data}</td>
+                            <td class="action-buttons">
+                                <button class="btn btn-danger btn-small" onclick="deletarCompra('${compra.id}')">Deletar</button>
+                            </td>
+                        </tr>
+                    `;
+                });
+                htmlCompras += '</tbody></table></div>';
+            }
+
+            document.getElementById('compras-obra').innerHTML = htmlCompras;
+            document.getElementById('detalhes-obra').style.display = 'block';
+        }
+
+        function deletarObra() {
+            const obraId = document.getElementById('selecionar-obra').value;
+            if (!obraId) return;
+
+            if (confirm('Tem a certeza que deseja deletar esta obra e todas as suas compras?')) {
+                const obras = obterDados(DB.obras);
+                salvarDados(DB.obras, obras.filter(o => o.id !== obraId));
+
+                const compras = obterDados(DB.compras);
+                salvarDados(DB.compras, compras.filter(c => c.idObra !== obraId));
+
+                carregarObrasSelect();
+                mostrarAlerta('consultar-obra', 'Obra deletada com sucesso!', 'success');
+            }
+        }
+
+        // ========== REALIZAR COMPRA ==========
+
+        function carregarObrasCompra() {
+            const obras = obterDados(DB.obras);
+            const select = document.getElementById('compra-obra');
+
+            select.innerHTML = '<option value="">-- Escolha uma obra --</option>';
+
+            obras.forEach(obra => {
+                const option = document.createElement('option');
+                option.value = obra.id;
+                option.textContent = obra.nome;
+                select.appendChild(option);
+            });
+        }
+
+        function carregarFornecedoresCompra() {
+            const fornecedores = obterDados(DB.fornecedores);
+            const select = document.getElementById('compra-fornecedor');
+
+            select.innerHTML = '<option value="">-- Escolha um fornecedor --</option>';
+
+            fornecedores.forEach(forn => {
+                const option = document.createElement('option');
+                option.value = forn.id;
+                option.textContent = forn.nome;
+                select.appendChild(option);
+            });
+        }
+
+        function registarCompra(event) {
+            event.preventDefault();
+
+            const obraId = document.getElementById('compra-obra').value;
+            const etapa = document.getElementById('compra-etapa').value;
+            const valor = parseFloat(document.getElementById('compra-valor').value);
+            const fornecedorId = document.getElementById('compra-fornecedor').value;
+            const data = document.getElementById('compra-data').value;
+            const enviarMensagem = document.getElementById('compra-mensagem').checked;
+
+            if (!obraId || !fornecedorId) {
+                mostrarAlerta('compra-alert', 'Selecione uma obra e um fornecedor', 'error');
+                return;
+            }
+
+            // Validar saldo
+            const obras = obterDados(DB.obras);
+            const obra = obras.find(o => o.id === obraId);
+
+            if (!obra) {
+                mostrarAlerta('compra-alert', 'Obra não encontrada', 'error');
+                return;
+            }
+
+            const saldoDisponivel = obra.eve - obra.valorConsumido;
+            if (valor > saldoDisponivel) {
+                mostrarAlerta('compra-alert', `Valor da compra excede o saldo disponível (R$ ${saldoDisponivel.toFixed(2)})`, 'error');
+                return;
+            }
+
+            // Obter nome do fornecedor
+            const fornecedores = obterDados(DB.fornecedores);
+            const fornecedor = fornecedores.find(f => f.id === fornecedorId);
+            const nomeFornecedor = fornecedor ? fornecedor.nome : 'Desconhecido';
+
+            // Criar compra
+            const compra = {
+                id: gerarId(),
+                idObra: obraId,
+                etapa: etapa,
+                valor: valor,
+                fornecedor: nomeFornecedor,
+                fornecedorId: fornecedorId,
+                data: data,
+                enviarMensagem: enviarMensagem,
+                dataCriacao: new Date().toLocaleDateString('pt-BR')
+            };
+
+            // Salvar compra
+            const compras = obterDados(DB.compras);
+            compras.push(compra);
+            salvarDados(DB.compras, compras);
+
+            // Atualizar valor consumido da obra
+            obra.valorConsumido += valor;
+            salvarDados(DB.obras, obras);
+
+            // Se enviar mensagem, exibir resumo
+            if (enviarMensagem) {
+                exibirResumoCompra(obra, compra);
+            }
+
+            // Limpar formulário
+            document.getElementById('compra-obra').value = '';
+            document.getElementById('compra-etapa').value = '';
+            document.getElementById('compra-valor').value = '';
+            document.getElementById('compra-fornecedor').value = '';
+            document.getElementById('compra-data').value = '';
+            document.getElementById('compra-mensagem').checked = false;
+
+            mostrarAlerta('compra-alert', 'Compra registada com sucesso!', 'success');
+            atualizarHistoricoCompras();
+        }
+
+        function exibirResumoCompra(obra, compra) {
+            const saldo = obra.eve - obra.valorConsumido;
+            const mensagem = `
+RESUMO DA COMPRA
+================
+Obra: ${obra.nome}
+Etapa: ${compra.etapa}
+Fornecedor: ${compra.fornecedor}
+
+Valor EVE: R$ ${obra.eve.toFixed(2)}
+Valor Consumido: R$ ${obra.valorConsumido.toFixed(2)}
+Valor da Compra: R$ ${compra.valor.toFixed(2)}
+Saldo Disponível: R$ ${saldo.toFixed(2)}
+            `;
+
+            alert(mensagem);
+        }
+
+        function atualizarHistoricoCompras() {
+            const compras = obterDados(DB.compras);
+            const container = document.getElementById('historico-compras');
+
+            if (compras.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📭</div><p>Nenhuma compra registada</p></div>';
+                return;
+            }
+
+            let html = '<div class="table-container"><table><thead><tr><th>Obra</th><th>Etapa</th><th>Fornecedor</th><th>Valor</th><th>Data</th><th>Ações</th></tr></thead><tbody>';
+
+            compras.forEach(compra => {
+                const obras = obterDados(DB.obras);
+                const obra = obras.find(o => o.id === compra.idObra);
+                const nomeObra = obra ? obra.nome : 'Desconhecida';
+
+                html += `
+                    <tr>
+                        <td>${nomeObra}</td>
+                        <td>${compra.etapa}</td>
+                        <td>${compra.fornecedor}</td>
+                        <td>R$ ${compra.valor.toFixed(2)}</td>
+                        <td>${compra.data}</td>
+                        <td class="action-buttons">
+                            <button class="btn btn-danger btn-small" onclick="deletarCompra('${compra.id}')">Deletar</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table></div>';
+            container.innerHTML = html;
+        }
+
+        function deletarCompra(id) {
+            if (confirm('Tem a certeza que deseja deletar esta compra?')) {
+                const compras = obterDados(DB.compras);
+                const compra = compras.find(c => c.id === id);
+
+                if (compra) {
+                    // Atualizar valor consumido da obra
+                    const obras = obterDados(DB.obras);
+                    const obra = obras.find(o => o.id === compra.idObra);
+                    if (obra) {
+                        obra.valorConsumido -= compra.valor;
+                        salvarDados(DB.obras, obras);
+                    }
+                }
+
+                salvarDados(DB.compras, compras.filter(c => c.id !== id));
+                atualizarHistoricoCompras();
+                mostrarAlerta('compra-alert', 'Compra deletada com sucesso!', 'success');
+            }
+        }
+
+        // ========== FORNECEDORES ==========
+
+        function registarFornecedor(event) {
+            event.preventDefault();
+
+            const nome = document.getElementById('forn-nome').value;
+            const cpf = document.getElementById('forn-cpf').value;
+            const telefone = document.getElementById('forn-telefone').value;
+            const email = document.getElementById('forn-email').value;
+            const chavePix = document.getElementById('forn-chave-pix').value;
+            const pix = document.getElementById('forn-pix').value;
+
+            const fornecedor = {
+                id: gerarId(),
+                nome: nome,
+                cpf: cpf,
+                telefone: telefone,
+                email: email,
+                chavePix: chavePix,
+                pix: pix,
+                dataCriacao: new Date().toLocaleDateString('pt-BR')
+            };
+
+            const fornecedores = obterDados(DB.fornecedores);
+            fornecedores.push(fornecedor);
+            salvarDados(DB.fornecedores, fornecedores);
+
+            // Limpar formulário
+            document.getElementById('forn-nome').value = '';
+            document.getElementById('forn-cpf').value = '';
+            document.getElementById('forn-telefone').value = '';
+            document.getElementById('forn-email').value = '';
+            document.getElementById('forn-chave-pix').value = '';
+            document.getElementById('forn-pix').value = '';
+
+            mostrarAlerta('fornecedor-alert', 'Fornecedor registado com sucesso!', 'success');
+            carregarTabelaFornecedores();
+        }
+
+        function carregarTabelaFornecedores() {
+            const fornecedores = obterDados(DB.fornecedores);
+            const container = document.getElementById('tabela-fornecedores');
+
+            if (fornecedores.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">👥</div><p>Nenhum fornecedor registado</p></div>';
+                return;
+            }
+
+            let html = '<div class="table-container"><table><thead><tr><th>Nome</th><th>CPF/CNPJ</th><th>Telefone</th><th>Email</th><th>Chave PIX</th><th>Ações</th></tr></thead><tbody>';
+
+            fornecedores.forEach(forn => {
+                html += `
+                    <tr>
+                        <td>${forn.nome}</td>
+                        <td>${forn.cpf}</td>
+                        <td>${forn.telefone || '-'}</td>
+                        <td>${forn.email || '-'}</td>
+                        <td>${forn.pix}</td>
+                        <td class="action-buttons">
+                            <button class="btn btn-danger btn-small" onclick="deletarFornecedor('${forn.id}')">Deletar</button>
+                        </td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table></div>';
+            container.innerHTML = html;
+        }
+
+        function deletarFornecedor(id) {
+            if (confirm('Tem a certeza que deseja deletar este fornecedor?')) {
+                const fornecedores = obterDados(DB.fornecedores);
+                salvarDados(DB.fornecedores, fornecedores.filter(f => f.id !== id));
+                carregarTabelaFornecedores();
+                mostrarAlerta('fornecedor-alert', 'Fornecedor deletado com sucesso!', 'success');
+            }
+        }
+
+        function mudarAbaFornecedor(aba) {
+            document.querySelectorAll('#fornecedores .tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('#fornecedores .tab-button').forEach(el => el.classList.remove('active'));
+
+            if (aba === 'novo') {
+                document.getElementById('novo-fornecedor').classList.add('active');
+                document.querySelectorAll('#fornecedores .tab-button')[0].classList.add('active');
+            } else {
+                document.getElementById('lista-fornecedores').classList.add('active');
+                document.querySelectorAll('#fornecedores .tab-button')[1].classList.add('active');
+                carregarTabelaFornecedores();
+            }
+        }
+
+        // ========== RELATÓRIOS ==========
+
+        function gerarResumoRelatorio() {
+            const obras = obterDados(DB.obras);
+            const compras = obterDados(DB.compras);
+
+            let totalEVE = 0;
+            let totalConsumido = 0;
+            let totalSaldo = 0;
+
+            obras.forEach(obra => {
+                totalEVE += obra.eve;
+                totalConsumido += obra.valorConsumido;
+            });
+
+            totalSaldo = totalEVE - totalConsumido;
+
+            let html = `
+                <div class="summary-box">
+                    <h4>Resumo Financeiro Geral</h4>
+                    <div class="summary-row">
+                        <strong>Total de Obras:</strong>
+                        <span class="value">${obras.length}</span>
+                    </div>
+                    <div class="summary-row">
+                        <strong>Total de Compras:</strong>
+                        <span class="value">${compras.length}</span>
+                    </div>
+                    <div class="summary-row">
+                        <strong>Total EVE:</strong>
+                        <span class="value">R$ ${totalEVE.toFixed(2)}</span>
+                    </div>
+                    <div class="summary-row">
+                        <strong>Total Consumido:</strong>
+                        <span class="value">R$ ${totalConsumido.toFixed(2)}</span>
+                    </div>
+                    <div class="summary-row">
+                        <strong>Total Saldo Disponível:</strong>
+                        <span class="value">R$ ${totalSaldo.toFixed(2)}</span>
+                    </div>
+                </div>
+            `;
+
+            if (obras.length > 0) {
+                html += '<h3 style="margin-top: 30px; margin-bottom: 15px;">Obras</h3>';
+                html += '<div class="table-container"><table><thead><tr><th>Nome</th><th>EVE</th><th>Consumido</th><th>Saldo</th><th>% Utilizado</th></tr></thead><tbody>';
+
+                obras.forEach(obra => {
+                    const saldo = obra.eve - obra.valorConsumido;
+                    const percentual = ((obra.valorConsumido / obra.eve) * 100).toFixed(1);
+
+                    html += `
+                        <tr>
+                            <td>${obra.nome}</td>
+                            <td>R$ ${obra.eve.toFixed(2)}</td>
+                            <td>R$ ${obra.valorConsumido.toFixed(2)}</td>
+                            <td>R$ ${saldo.toFixed(2)}</td>
+                            <td>${percentual}%</td>
+                        </tr>
+                    `;
+                });
+
+                html += '</tbody></table></div>';
+            }
+
+            document.getElementById('resumo-conteudo').innerHTML = html;
+        }
+
+        function gerarRelatorioDetalhado() {
+            const obras = obterDados(DB.obras);
+            const compras = obterDados(DB.compras);
+            const fornecedores = obterDados(DB.fornecedores);
+
+            let html = '<h3>Relatório Detalhado de Compras</h3>';
+
+            if (compras.length === 0) {
+                html += '<div class="empty-state"><p>Nenhuma compra registada</p></div>';
+            } else {
+                html += '<div class="table-container"><table><thead><tr><th>Obra</th><th>Etapa</th><th>Fornecedor</th><th>Valor</th><th>Data</th></tr></thead><tbody>';
+
+                compras.forEach(compra => {
+                    const obra = obras.find(o => o.id === compra.idObra);
+                    const nomeObra = obra ? obra.nome : 'Desconhecida';
+
+                    html += `
+                        <tr>
+                            <td>${nomeObra}</td>
+                            <td>${compra.etapa}</td>
+                            <td>${compra.fornecedor}</td>
+                            <td>R$ ${compra.valor.toFixed(2)}</td>
+                            <td>${compra.data}</td>
+                        </tr>
+                    `;
+                });
+
+                html += '</tbody></table></div>';
+            }
+
+            document.getElementById('detalhado-conteudo').innerHTML = html;
+        }
+
+        function mudarAbaRelatorio(aba) {
+            document.querySelectorAll('#relatorios .tab-content').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll('#relatorios .tab-button').forEach(el => el.classList.remove('active'));
+
+            if (aba === 'resumo') {
+                document.getElementById('resumo-relatorio').classList.add('active');
+                document.querySelectorAll('#relatorios .tab-button')[0].classList.add('active');
+                gerarResumoRelatorio();
+            } else {
+                document.getElementById('detalhado-relatorio').classList.add('active');
+                document.querySelectorAll('#relatorios .tab-button')[1].classList.add('active');
+                gerarRelatorioDetalhado();
+            }
+        }
+
+        // ========== BACKUP ==========
+
+        function exportarDados() {
+            const dados = {
+                obras: obterDados(DB.obras),
+                compras: obterDados(DB.compras),
+                fornecedores: obterDados(DB.fornecedores),
+                dataExportacao: new Date().toLocaleString('pt-BR')
+            };
+
+            const json = JSON.stringify(dados, null, 2);
+            const blob = new Blob([json], { type: 'application/json' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `backup_${new Date().getTime()}.json`;
+            a.click();
+            URL.revokeObjectURL(url);
+
+            mostrarAlerta('backup-alert', 'Dados exportados com sucesso!', 'success');
+        }
+
+        function importarDados() {
+            const input = document.getElementById('arquivo-importacao');
+
+            if (!input.files.length) {
+                mostrarAlerta('backup-alert', 'Selecione um arquivo para importar', 'error');
+                return;
+            }
+
+            const file = input.files[0];
+            const reader = new FileReader();
+
+            reader.onload = function(e) {
+                try {
+                    const dados = JSON.parse(e.target.result);
+
+                    if (!dados.obras || !dados.compras || !dados.fornecedores) {
+                        throw new Error('Formato de arquivo inválido');
+                    }
+
+                    salvarDados(DB.obras, dados.obras);
+                    salvarDados(DB.compras, dados.compras);
+                    salvarDados(DB.fornecedores, dados.fornecedores);
+
+                    input.value = '';
+                    mostrarAlerta('backup-alert', 'Dados importados com sucesso!', 'success');
+                } catch (erro) {
+                    mostrarAlerta('backup-alert', 'Erro ao importar arquivo: ' + erro.message, 'error');
+                }
+            };
+
+            reader.readAsText(file);
+        }
+
+        function confirmarLimpezaDados() {
+            abrirModal('Limpar Todos os Dados', 'Esta ação é irreversível. Todos os dados serão deletados permanentemente. Tem a certeza?', 'limparDados');
+        }
+
+        function limparDados() {
+            localStorage.clear();
+            fecharModal();
+            mostrarAlerta('backup-alert', 'Todos os dados foram deletados!', 'success');
+            goToPage('home');
+        }
+
+        // ========== FUNÇÕES AUXILIARES ==========
+
+        function mostrarAlerta(containerId, mensagem, tipo) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const alert = document.createElement('div');
+            alert.className = `alert alert-${tipo}`;
+            alert.textContent = mensagem;
+
+            container.innerHTML = '';
+            container.appendChild(alert);
+
+            setTimeout(() => {
+                alert.remove();
+            }, 5000);
+        }
+
+        function abrirModal(titulo, mensagem, acao) {
+            document.getElementById('modal-titulo').textContent = titulo;
+            document.getElementById('modal-mensagem').textContent = mensagem;
+            document.getElementById('modal-confirmacao').dataset.acao = acao;
+            document.getElementById('modal-confirmacao').classList.add('active');
+        }
+
+        function fecharModal() {
+            document.getElementById('modal-confirmacao').classList.remove('active');
+        }
+
+        function confirmarAcao() {
+            const acao = document.getElementById('modal-confirmacao').dataset.acao;
+            if (acao === 'limparDados') {
+                limparDados();
+            }
+        }
+
+        // Definir data atual como padrão
+        document.addEventListener('DOMContentLoaded', function() {
+            const dataInput = document.getElementById('compra-data');
+            if (dataInput) {
+                const hoje = new Date().toISOString().split('T')[0];
+                dataInput.value = hoje;
+            }
+        });
+    </script>
+</body>
+</html>
+
